@@ -47,7 +47,8 @@ function render() {
     renderReport();
     return;
   }
-  $('#phone-number').textContent = pending[0].slotCode;
+  // The nightly check follows the numbered positions on the printed list, not the room/place code.
+  $('#phone-number').textContent = pending[0].position;
 }
 function renderReport() {
   const missing = missingStudents(check, roster).filter(student => student.className === selectedClass);
