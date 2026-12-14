@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17352d">
+  <title>Telefoncheck · Faxehus</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Faxehus · lukket testprototype</p>
+      <h1>Telefoncheck</h1>
+      <p>Vælg farvehold, og gennemgå telefonpladserne én ad gangen. Appen samler automatisk elever med manglende telefoner.</p>
+    </header>
+
+    <section class="notice" aria-label="Datagrænse">
+      <strong>Denne testversion bruger de fire dummy-lister, du har sendt.</strong>
+      De er kun til at kontrollere, at import, klassevalg og aftencheck fungerer rigtigt.
+    </section>
+
+    <section class="card" id="setup-card">
+      <div class="section-heading"><div><p class="eyebrow">1 · Testdata</p><h2>Klargør telefonlisten</h2></div><button class="secondary" type="button" id="load-demo">Indlæs de fire testlister</button></div>
+      <p>Til den rigtige løsning importeres én linje pr. elev i formatet <code>Farve | position | plads-kode | elevnavn</code>.</p>
+      <textarea id="roster-input" rows="7" spellcheck="false" placeholder="Green | 1 | 114 | Demo elev A&#10;Red | 1 | 205A | Demo elev B"></textarea>
+      <p class="form-error" id="roster-error" role="alert"></p>
+      <div class="button-row"><button class="primary" type="button" id="import-roster">Gem testliste</button><button class="secondary" type="button" id="clear-roster">Slet lokal testliste</button></div>
+      <p class="status" id="roster-status" aria-live="polite"></p>
+    </section>
+
+    <section class="card hidden" id="class-card">
+      <p class="eyebrow">2 · Vælg klasse</p><h2>Hvilken liste tjekker du?</h2>
+      <div class="class-tabs" id="class-tabs" aria-label="Klasser"></div>
+    </section>
+
+    <section class="card hidden" id="check-card">
+      <div class="section-heading"><div><p class="eyebrow">3 · Aftencheck</p><h2 id="check-date"></h2></div><button class="secondary" type="button" id="restart-check">Start dagens check forfra</button></div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <p class="progress-label" id="progress-label"></p>
+      <div class="phone-prompt">
+        <p class="prompt-label">Er denne telefon på plads?</p>
+        <p class="phone-number" id="phone-number"></p>
+        <p class="student-name" id="student-name"></p>
+        <p class="position-label" id="position-label"></p>
+      </div>
+      <div class="actions">
+        <button class="yes" type="button" id="mark-yes">JA · telefonen er på plads</button>
+        <button class="no" type="button" id="mark-no">NEJ · telefonen mangler</button>
+        <button class="secondary" type="button" id="mark-excused">Ikke relevant i dag</button>
+      </div>
+      <p class="help">“Ikke relevant i dag” er til fx udlån, fravær eller en aftalt undtagelse. Indtast ikke årsager eller helbredsoplysninger.</p>
+    </section>
+
+    <section class="card hidden" id="report-card">
+      <div class="section-heading"><div><p class="eyebrow">4 · Oversigt</p><h2>Manglende telefoner</h2></div><button class="secondary" type="button" id="copy-report">Kopiér liste</button></div>
+      <p id="report-summary"></p>
+      <ol class="missing-list" id="missing-list"></ol>
+      <p class="status" id="copy-status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
